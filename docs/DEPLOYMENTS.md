@@ -25,6 +25,17 @@
 | Arbitrum Sepolia | `0x7a9c45dbe95f767d16495cd1cf8fd0467b50fa5b70f59621efa49e9e6b6c5c32` | success, signer rotated to `0x815bB7260f9361357C3146eB692b16152f7F182e` | 1,452,638 |
 | Robinhood Chain testnet | `0x7ea1c0a45f07a76ef197ed739c5775605b980d8d58a73bc29ff4dcea9b71d6a1` | success, signer rotated to `0x815bB7260f9361357C3146eB692b16152f7F182e` | 1,450,668 |
 
+### December 21, 2026: refusals checked against the live contracts (Arbitrum Sepolia)
+
+The same account, one-time key 3 in charge. The refusals are read-only `handleOps` calls; the accepted operation is a real transaction.
+
+| Attempt | Result |
+| --- | --- |
+| Normal (ECDSA) signature only | refused, `AA24 signature error` |
+| Both signatures | success, `0xecc023687d9b42e8f34232269b8a271fc9de025cdd29506a02382e6ead21fabd`, 1,423,909 gas, key 3 retired, key 4 in charge |
+| Retired key 3 again, with a valid ML-DSA-44 signature | refused, `AA24 signature error` |
+| Key 4 naming retired key 3 as the next signer | refused, `AA24 signature error` |
+
 ## Third-party bundlers (`tools/bundler-smoke.mjs`, Arbitrum Sepolia)
 
 The same account, sent through public ERC-4337 bundlers to the v0.7 EntryPoint `0x0000000071727De22E5E9d8BAf0edAc6f37da032`. Each operation rotated the one-time ECDSA key to the next index.
