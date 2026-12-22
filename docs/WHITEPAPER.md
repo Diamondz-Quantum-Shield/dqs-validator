@@ -145,7 +145,7 @@ ML-DSA verification accounts for most of the cost. On rollups the L1 data fee fo
 
 ## 7. Diamondz Quantum Shield product
 
-The validator is the on-chain core of a wider product:
+The validator is the on-chain core of a wider product. The parts below are planned, with a Ring and Vault pilot in 2027 (see the roadmap); none of them is built yet:
 
 - **DQS Ring** — a wearable NFC key that authenticates the owner to the vault through a cryptographic challenge.
 - **Access Gateway** — enforces the account's security level: ring; ring and biometric; ring, biometric and PIN; multiple devices; or a cold vault with delayed withdrawal.

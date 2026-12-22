@@ -3,9 +3,9 @@
 **Diamondz Quantum Shield**: an ERC-7579 validator module that makes every smart-account operation need two signatures:
 
 1. **ECDSA from a one-time key.** The owner's hardware wallet signs with an address that has never signed before. The module swaps in the next address in the same operation, so a revealed public key stops controlling the account as soon as the operation lands.
-2. **ML-DSA-44 (FIPS 204) from the account's post-quantum key**, held by the DQS vault and released after a ring check.
+2. **ML-DSA-44 (FIPS 204) from the account's post-quantum key.** In the planned product the key sits in the DQS vault and is released after a ring check; on testnet today it is a kept 32-byte seed.
 
-It runs on ZeroDev Kernel accounts today and is built to run on Safe through the ERC-7579 adapter.
+It runs on ZeroDev Kernel accounts and on Safe through Rhinestone's Safe7579 adapter, both live on Arbitrum Sepolia ([deployments](docs/DEPLOYMENTS.md)). The same post-quantum key also guards OpenZeppelin smart accounts on Stellar: [dqs-stellar](https://github.com/Diamondz-Quantum-Shield/dqs-stellar).
 
 > **Read first:** [Litepaper](docs/LITEPAPER.md) · [Whitepaper](docs/WHITEPAPER.md) · [Deployments](docs/DEPLOYMENTS.md)
 
