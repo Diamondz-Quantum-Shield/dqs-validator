@@ -36,6 +36,27 @@ The same account, one-time key 3 in charge. The refusals are read-only `handleOp
 | Retired key 3 again, with a valid ML-DSA-44 signature | refused, `AA24 signature error` |
 | Key 4 naming retired key 3 as the next signer | refused, `AA24 signature error` |
 
+### December 22, 2026: a live Safe guarded by DQS (`tools/live-safe.mjs`, Arbitrum Sepolia)
+
+A Safe v1.4.1 (SafeL2 `0x29fcB43b46531BcA003ddC8FCB67FFE91900C762`, factory `0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67`) owned 1-of-1 by the test key, with Rhinestone's Safe7579 adapter v1.0.0 (`0x7579EE8307284F293B1927136486880611F20002`) as module and fallback handler, and DQS as the adapter's only validator. Same pk blob as the Kernel account; one-time ECDSA keys from index 1000. The same steps as `test/SafeIntegration.t.sol`, on the live chain.
+
+Safe: `0x9Ec7E690F947D2B6836338f4E13AD8A201cecC27`
+
+| Step | Transaction |
+| --- | --- |
+| Create the Safe | `0x288cadaf2c132012c7306adcef5eeffca162622603a5b0c05e4bb36deeaddfef` |
+| Enable Safe7579 as a module | `0x3f27255b51dc97d9912b09ca440c6e4ca22dd7216d2791e5b161c540ded8a6d4` |
+| Install DQS through `initializeAccount` | `0x1dd5d6358fb7a7c39a4187c8a4027bd981c80498c2ca616be053918fb79e8e26` |
+
+| Attempt | Result |
+| --- | --- |
+| Normal (ECDSA) signature only | refused, `AA24 signature error` |
+| Both signatures (the Safe sends 1 wei) | success, `0x01b345438d146a7d4a99847daec43427f23ebaa24f18c35d8d3203dbf3b91f93`, 1,516,453 gas, key 1000 retired, key 1001 in charge |
+| Retired key 1000 again, with a valid ML-DSA-44 signature | refused, `AA23 reverted` |
+| Key 1001 naming retired key 1000 as the next signer | refused, `AA23 reverted` |
+
+The refusals after the rotation come back as `AA23` through the adapter (the Kernel account reports `AA24`); either way the EntryPoint rejects the operation in validation.
+
 ## Third-party bundlers (`tools/bundler-smoke.mjs`, Arbitrum Sepolia)
 
 The same account, sent through public ERC-4337 bundlers to the v0.7 EntryPoint `0x0000000071727De22E5E9d8BAf0edAc6f37da032`. Each operation rotated the one-time ECDSA key to the next index.
